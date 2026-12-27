@@ -1,0 +1,46 @@
+# Terminal map
+zone|Belt
+zone|A1
+zone|B2
+edge|Hall|A1|9
+edge|Hall|Belt|2
+edge|Belt|A1|3
+edge|Belt|B2|4
+map
+bfs|Hall
+path|Hall|A1
+# Register flights in a different order from dispatch
+flight|MH101|Penang|0800|2|A1
+flight|MH202|Kuching|0840|1|B2
+flight|MH201|Ipoh|0830|1|A1
+checkin|P1|Sara Lim|MH101|1
+checkin|P2|Ali Tan|MH201|2
+checkin|P3|Mei Lee|MH201|1
+checkin|P4|Dan Wong|MH202|1
+passengers
+waiting
+priority
+assign
+status|Boarding
+lookup|MH101
+route|MH201
+cargo|MH201
+load|MH201
+unload|MH201
+load|MH201
+depart|MH201
+lookup|MH201
+undo
+cargo|MH201
+name|lee
+find|P2
+manifest|MH201
+remove|P2
+cargo|MH201
+undo
+cancel|MH201
+lookup|MH201
+undo
+auto
+stats
+flights

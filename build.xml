@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Group1-Airport" default="default" basedir=".">
+    <description>Group 1 airport dispatch application and classroom demonstrations</description>
+    <import file="nbproject/build-impl.xml"/>
+    <!-- Keep a transcript of the scripted run under build/ for classroom checks. -->
+    <target name="-begin-replay" depends="init,compile" if="replay.log">
+        <record name="${basedir}/${build.dir}/Replay.log" action="start" append="false"/>
+        <echo>Group1-Airport | ${config} | ${main.class} ${application.args}</echo>
+        <echo>${ant.version} | Java ${java.version}</echo>
+        <echo if:set="netbeans.home" xmlns:if="ant:if">Running in NetBeans</echo>
+    </target>
+    <target name="run" depends="-begin-replay,Group1-Airport-impl.run" description="Run the selected application"/>
+    <target name="replay" depends="compile" description="Run all demonstration commands">
+        <java classname="Main" classpath="${run.classpath}" fork="true" failonerror="true">
+            <arg value="--script"/>
+            <arg value="examples/demo.txt"/>
+        </java>
+    </target>
+    <target name="test" depends="check" description="Run all project tests"/>
+    <target name="check" depends="compile-test" description="Run the six standalone test suites">
+        <macrodef name="run-suite">
+            <attribute name="name"/>
+            <sequential>
+                <java classname="@{name}" classpath="${run.test.classpath}" fork="true" failonerror="true">
+                    <jvmarg value="-ea"/>
+                </java>
+            </sequential>
+        </macrodef>
+        <run-suite name="StructureTest"/>
+        <run-suite name="DictionaryTest"/>
+        <run-suite name="RouteMapTest"/>
+        <run-suite name="AirportTest"/>
+        <run-suite name="SessionTest"/>
+        <run-suite name="MenuTest"/>
+    </target>
+</project>

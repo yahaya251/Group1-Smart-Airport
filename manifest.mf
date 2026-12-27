@@ -1,0 +1,3 @@
+Manifest-Version: 1.0
+X-COMMENT: NetBeans adds the selected main class during the build.
+

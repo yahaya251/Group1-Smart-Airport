@@ -1,0 +1,14 @@
+zone|Belt
+zone|A1
+zone|B2
+edge|Hall|A1|9
+edge|Hall|Belt|2
+edge|Belt|A1|3
+edge|Belt|B2|4
+flight|MH101|Penang|0800|2|A1
+flight|MH202|Kuching|0840|1|B2
+flight|MH201|Ipoh|0830|1|A1
+checkin|P1|Sara Lim|MH101|1
+checkin|P2|Ali Tan|MH201|2
+checkin|P3|Mei Lee|MH201|1
+checkin|P4|Dan Wong|MH202|1

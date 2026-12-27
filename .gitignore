@@ -1,0 +1,15 @@
+/build/
+/dist/
+/out/
+/app-build/
+/nbproject/private/
+.idea/
+.vscode/
+.DS_Store
+*.class
+*.jar
+*.zip
+*.log
+*.iml
+*.txt
+!examples/*.txt
